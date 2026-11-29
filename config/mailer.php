@@ -323,6 +323,57 @@ class Mailer {
         return self::wrap("Message contact #$id — $fn $ln", $content);
     }
 
+    public static function orderAdmin(array $v, int $id, array $post): string {
+        $fn    = htmlspecialchars($post['first_name'] ?? '');
+        $ln    = htmlspecialchars($post['last_name']  ?? '');
+        $em    = htmlspecialchars($post['email']      ?? '');
+        $ph    = htmlspecialchars($post['phone']      ?? '');
+        $msg   = nl2br(htmlspecialchars($post['message'] ?? ''));
+        $brand = htmlspecialchars(($v['brand_name'] ?? '') . ' ' . $v['model']);
+        $year  = htmlspecialchars($v['year'] ?? '');
+        $price = number_format((float)$v['price'], 0, ',', ' ') . ' €';
+        $url   = BASE_URL . '/admin/commandes/view/' . $id;
+
+        $content = "
+        <p>Nouvelle commande <strong>#$id</strong> reçue depuis le catalogue.</p>
+        <div class='section'>
+          <h3>Client</h3>
+          <div class='row'><span class='label'>Nom :</span><span class='val'>$fn $ln</span></div>
+          <div class='row'><span class='label'>Email :</span><span class='val'><a href='mailto:$em'>$em</a></span></div>
+          <div class='row'><span class='label'>Téléphone :</span><span class='val'>$ph</span></div>
+        </div>
+        <div class='section'>
+          <h3>Véhicule</h3>
+          <div class='row'><span class='label'>Véhicule :</span><span class='val'>$brand ($year)</span></div>
+          <div class='row'><span class='label'>Prix :</span><span class='val'>$price</span></div>
+        </div>
+        " . ($msg ? "<div class='section'><h3>Message</h3><p>$msg</p></div>" : '') . "
+        <a href='$url' class='btn'>Voir dans l'administration</a>";
+
+        return self::wrap("Commande #$id — $brand", $content);
+    }
+
+    public static function orderClient(array $v, string $firstName): string {
+        $fn    = htmlspecialchars($firstName);
+        $brand = htmlspecialchars(($v['brand_name'] ?? '') . ' ' . $v['model']);
+        $year  = htmlspecialchars($v['year'] ?? '');
+        $price = number_format((float)$v['price'], 0, ',', ' ') . ' €';
+        $phone = htmlspecialchars(cfg_phone());
+
+        $content = "
+        <p>Bonjour <strong>$fn</strong>,</p>
+        <p>Votre demande de commande a bien été enregistrée. Notre équipe vous contactera dans les <strong>24 heures</strong> pour finaliser votre achat.</p>
+        <div class='section'>
+          <h3>Récapitulatif</h3>
+          <div class='row'><span class='label'>Véhicule :</span><span class='val'>$brand ($year)</span></div>
+          <div class='row'><span class='label'>Prix :</span><span class='val'>$price</span></div>
+        </div>
+        <p>Pour toute question : <strong>$phone</strong></p>
+        <p>Merci de votre confiance,<br><strong>L'équipe La Bonne Occaz</strong></p>";
+
+        return self::wrap("Confirmation de commande", $content);
+    }
+
     public static function vehicleContactAdmin(string $fn, string $ln, string $email, string $phone, string $msg, int $id, string $vehicleLabel, string $typeLabel): string {
         $fn    = htmlspecialchars($fn);
         $ln    = htmlspecialchars($ln);

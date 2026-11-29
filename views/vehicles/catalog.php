@@ -267,6 +267,8 @@
     </div>
 </section>
 
+<?php require VIEWS_PATH . '/vehicles/_order_modal.php'; ?>
+
 <script>
 function applySort(val) {
     const url = new URL(window.location.href);

@@ -50,6 +50,7 @@ class VehicleController extends BaseController {
             'fuel_types'   => $fuel_types,
             'transmissions'=> $transmissions,
             'body_types'   => $body_types,
+            'csrf'         => $this->csrfToken(),
         ]);
     }
 

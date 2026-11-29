@@ -65,6 +65,16 @@
 
             <li class="nav-label">Demandes</li>
             <li>
+                <a href="<?= BASE_URL ?>/admin/commandes"
+                   class="<?= (strpos($_SERVER['REQUEST_URI'] ?? '', '/admin/commandes') !== false) ? 'active' : '' ?>">
+                    <i class="fas fa-shopping-cart"></i><span>Commandes</span>
+                    <?php
+                    try { $om = new Order(); $no = $om->countNew(); if ($no > 0) echo "<span class='sidebar-badge'>$no</span>"; }
+                    catch(Exception $e) {}
+                    ?>
+                </a>
+            </li>
+            <li>
                 <a href="<?= BASE_URL ?>/admin/reservations"
                    class="<?= (strpos($_SERVER['REQUEST_URI'] ?? '', '/admin/reservations') !== false) ? 'active' : '' ?>">
                     <i class="fas fa-calendar-check"></i><span>Réservations</span>

@@ -84,6 +84,21 @@ $hasPromo     = !empty($v['price_promo']) && $v['price_promo'] < $v['price'];
                     Voir <i class="fas fa-arrow-right ms-1"></i>
                 </a>
             </div>
+
+            <!-- Bouton Commander -->
+            <?php if ($v['status'] === 'available'): ?>
+            <div class="mt-2">
+                <button type="button"
+                        class="btn btn-order w-100"
+                        data-bs-toggle="modal"
+                        data-bs-target="#orderModal"
+                        data-slug="<?= htmlspecialchars($v['slug']) ?>"
+                        data-name="<?= htmlspecialchars(($v['brand_name'] ?? '') . ' ' . $v['model']) ?>"
+                        data-price="<?= number_format((float)$priceDisplay, 0, ',', ' ') ?> €">
+                    <i class="fas fa-shopping-cart me-2"></i>Commander
+                </button>
+            </div>
+            <?php endif; ?>
         </div>
     </article>
 </div>

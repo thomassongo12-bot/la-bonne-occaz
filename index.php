@@ -189,6 +189,12 @@ switch ($seg0) {
         }
         break;
 
+    case 'commander':
+        $controllerClass = 'OrderController';
+        $action = 'submit';
+        $param  = $seg1;
+        break;
+
     case 'contact':
         $controllerClass = 'ContactController';
         $action = ($seg1 !== '') ? $seg1 : 'index';
@@ -222,6 +228,11 @@ switch ($seg0) {
             case 'dashboard':
                 $controllerClass = 'AdminDashboardController';
                 $action = 'index';
+                break;
+            case 'commandes':
+                $controllerClass = 'AdminOrderController';
+                $action = $seg2 !== '' ? $seg2 : 'index';
+                $param  = $seg3 !== '' ? $seg3 : null;
                 break;
             case 'reservations':
                 $controllerClass = 'AdminReservationController';
