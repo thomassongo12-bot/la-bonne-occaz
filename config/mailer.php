@@ -2,132 +2,126 @@
 /**
  * Centre de l'Occaz — Mailer SMTP
  *
- * Utilise SMTP authentifié Hostinger (smtp.hostinger.com:465 SSL)
- * pour garantir la délivrabilité et éviter les spams.
+ * Utilise Brevo (ex-Sendinblue) SMTP pour l'envoi transactionnel.
+ * Excellente délivrabilité, 300 emails/jour gratuits, DKIM signé.
  *
- * Configuration : Admin → Paramètres → Email (ou variables d'env)
- * - SMTP_HOST     : smtp.hostinger.com
- * - SMTP_PORT     : 465
- * - SMTP_USER     : votre email Hostinger (ex: contact@centreoccaz.fr)
- * - SMTP_PASS     : mot de passe de votre boîte email Hostinger
+ * Configuration dans config/database.php (sur le serveur uniquement) :
+ *   define('BREVO_SMTP_KEY', 'xsmtpsib-...');   ← clé SMTP Brevo
+ *   define('BREVO_SENDER_EMAIL', 'contact@centredeloccaz.fr'); ← expéditeur vérifié
+ *
+ * Serveur SMTP Brevo : smtp-relay.brevo.com:587 (STARTTLS)
  */
 class Mailer {
 
-    // ── Config SMTP ─────────────────────────────────────────────────
-    // Modifiez ces valeurs avec vos identifiants Hostinger
-    private static string $smtpHost = 'smtp.hostinger.com';
-    private static int    $smtpPort = 465; // SSL
-    private static string $smtpUser = ''; // rempli dynamiquement depuis cfg_email()
-    private static string $smtpPass = ''; // à définir ci-dessous
+    // ── Config SMTP Brevo ────────────────────────────────────────────
+    private static string $smtpHost = 'smtp-relay.brevo.com';
+    private static int    $smtpPort = 587; // STARTTLS
 
-    /**
-     * Mot de passe SMTP — à renseigner ici ou via variable d'environnement.
-     * Ne mettez PAS ce fichier dans Git si vous y mettez le mot de passe en clair.
-     * Préférez : define('SMTP_PASSWORD', 'votre_mdp') dans config/database.php
-     */
-    private static function getSmtpPass(): string {
-        // Priorité 1 : constante définie dans database.php
-        if (defined('SMTP_PASSWORD')) return SMTP_PASSWORD;
-        // Priorité 2 : variable d'environnement serveur
-        $env = getenv('SMTP_PASSWORD');
-        if ($env !== false) return $env;
-        // Priorité 3 : valeur statique (à éviter en production)
-        return self::$smtpPass;
+    private static function getSmtpKey(): string {
+        if (defined('BREVO_SMTP_KEY') && BREVO_SMTP_KEY) return BREVO_SMTP_KEY;
+        $env = getenv('BREVO_SMTP_KEY');
+        if ($env !== false && $env) return $env;
+        return '';
+    }
+
+    private static function getSenderEmail(): string {
+        if (defined('BREVO_SENDER_EMAIL') && BREVO_SENDER_EMAIL) return BREVO_SENDER_EMAIL;
+        return cfg_email();
     }
 
     // ── Envoi SMTP ──────────────────────────────────────────────────
 
-    /**
-     * Envoie un email via SMTP authentifié Hostinger.
-     */
     public static function send(string $to, string $subject, string $html, string $replyTo = ''): bool {
-        $from    = cfg_email();
-        $pass    = self::getSmtpPass();
+        $from = self::getSenderEmail();
+        $key  = self::getSmtpKey();
 
-        // Si pas de mot de passe SMTP configuré → fallback mail() avec headers améliorés
-        if (empty($pass)) {
-            return self::sendFallback($to, $subject, $html, $from, $replyTo);
+        if (empty($key)) {
+            error_log('[Mailer] BREVO_SMTP_KEY non configurée — email non envoyé.');
+            return false;
         }
 
         try {
-            return self::sendSmtp($to, $subject, $html, $from, $pass, $replyTo);
+            return self::sendBrevo($to, $subject, $html, $from, $key, $replyTo);
         } catch (\Exception $e) {
-            // Log l'erreur silencieusement et tente le fallback
-            error_log('[Mailer] SMTP error: ' . $e->getMessage());
-            return self::sendFallback($to, $subject, $html, $from, $replyTo);
+            error_log('[Mailer] Brevo SMTP error: ' . $e->getMessage());
+            return false;
         }
     }
 
     /**
-     * Envoi SMTP SSL natif (sans PHPMailer).
+     * Envoi SMTP Brevo via STARTTLS (port 587).
+     * Login : votre adresse email Brevo (celle du compte)
+     * Password : la clé SMTP Brevo (BREVO_SMTP_KEY)
      */
-    private static function sendSmtp(
+    private static function sendBrevo(
         string $to, string $subject, string $html,
-        string $from, string $pass, string $replyTo
+        string $from, string $key, string $replyTo
     ): bool {
         $host    = self::$smtpHost;
         $port    = self::$smtpPort;
-        $timeout = 15;
+        $timeout = 20;
 
-        // Connexion SSL
-        $ctx = stream_context_create(['ssl' => [
-            'verify_peer'       => true,
-            'verify_peer_name'  => true,
-            'allow_self_signed' => false,
-        ]]);
-
+        // Connexion TCP simple (STARTTLS — pas SSL direct)
         $socket = @stream_socket_client(
-            "ssl://{$host}:{$port}",
-            $errno, $errstr, $timeout,
-            STREAM_CLIENT_CONNECT,
-            $ctx
+            "tcp://{$host}:{$port}",
+            $errno, $errstr, $timeout
         );
 
         if (!$socket) {
-            throw new \Exception("Connexion SMTP impossible : $errstr ($errno)");
+            throw new \Exception("Connexion Brevo impossible : {$errstr} ({$errno})");
         }
 
         stream_set_timeout($socket, $timeout);
 
-        $read = function() use ($socket) {
+        $read = function () use ($socket): string {
             $resp = '';
             while ($line = fgets($socket, 512)) {
                 $resp .= $line;
-                if ($line[3] === ' ') break; // fin de réponse multi-ligne
+                if (isset($line[3]) && $line[3] === ' ') break;
             }
             return $resp;
         };
 
-        $write = function(string $cmd) use ($socket) {
+        $write = function (string $cmd) use ($socket): void {
             fwrite($socket, $cmd . "\r\n");
         };
 
-        $expect = function(string $code) use ($read) {
+        $expect = function (string $code) use ($read): string {
             $resp = $read();
             if (substr($resp, 0, 3) !== $code) {
-                throw new \Exception("SMTP: attendu $code, reçu: $resp");
+                throw new \Exception("Brevo SMTP: attendu {$code}, reçu: {$resp}");
             }
             return $resp;
         };
 
-        // Dialogue SMTP
+        $domain = parse_url(BASE_URL, PHP_URL_HOST) ?: 'centredeloccaz.fr';
+
+        // Handshake initial
         $read(); // Bannière
-        $write("EHLO " . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'localhost'));
+        $write("EHLO {$domain}");
         $expect('250');
 
-        // Auth LOGIN
+        // STARTTLS
+        $write("STARTTLS");
+        $expect('220');
+        stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
+
+        // Ré-identification après TLS
+        $write("EHLO {$domain}");
+        $expect('250');
+
+        // Auth LOGIN — login = email du compte Brevo, password = clé SMTP
         $write("AUTH LOGIN");
         $expect('334');
-        $write(base64_encode($from));
+        $write(base64_encode($from));   // login : adresse email expéditeur Brevo
         $expect('334');
-        $write(base64_encode($pass));
+        $write(base64_encode($key));    // password : clé SMTP Brevo
         $expect('235');
 
         // Envoi
         $write("MAIL FROM:<{$from}>");
         $expect('250');
 
-        // Destinataires multiples supportés
         foreach (array_map('trim', explode(',', $to)) as $recipient) {
             $write("RCPT TO:<{$recipient}>");
             $expect('250');
@@ -136,10 +130,9 @@ class Mailer {
         $write("DATA");
         $expect('354');
 
-        // Construction du message RFC 2822
-        $msgId   = '<' . uniqid('cdo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'centreoccaz.fr') . '>';
+        $msgId   = '<' . uniqid('cdo', true) . '@' . $domain . '>';
         $headers = [
-            "From: Centre de l'Occaz <{$from}>",
+            "From: Centre de l&#39;Occaz <{$from}>",
             "To: {$to}",
             "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=",
             "Date: " . date('r'),
@@ -153,7 +146,7 @@ class Mailer {
             $headers[] = "Reply-To: {$replyTo}";
         }
 
-        $body = chunk_split(base64_encode($html));
+        $body    = chunk_split(base64_encode($html));
         $message = implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.\r\n";
         $write($message);
         $expect('250');
@@ -162,24 +155,6 @@ class Mailer {
         fclose($socket);
 
         return true;
-    }
-
-    /**
-     * Fallback mail() si SMTP non configuré.
-     */
-    private static function sendFallback(string $to, string $subject, string $html, string $from, string $replyTo): bool {
-        $msgId   = '<' . uniqid('cdo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'centreoccaz.fr') . '>';
-        $headers = implode("\r\n", array_filter([
-            "MIME-Version: 1.0",
-            "Content-Type: text/html; charset=UTF-8",
-            "Content-Transfer-Encoding: base64",
-            "From: Centre de l'Occaz <{$from}>",
-            $replyTo && $replyTo !== $from ? "Reply-To: {$replyTo}" : '',
-            "Message-ID: {$msgId}",
-            "Date: " . date('r'),
-            "X-Mailer: CentreOccaz/2.0",
-        ]));
-        return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($html)), $headers);
     }
 
     // ── Wrapper HTML ─────────────────────────────────────────────────
