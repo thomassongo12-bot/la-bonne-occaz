@@ -1,6 +1,6 @@
 <?php
 /**
- * Sitemap XML dynamique — La Bonne Occaz
+ * Sitemap XML dynamique — Centre de l'Occaz
  */
 define('ROOT_PATH', dirname(__DIR__));
 require_once ROOT_PATH . '/config/database.php';
@@ -10,7 +10,7 @@ header('X-Robots-Tag: noindex');
 
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$base   = $scheme . '://' . $host . '/bon-occaz';
+$base   = $scheme . '://' . $host . '/centre-occaz';
 
 $db = Database::getInstance();
 

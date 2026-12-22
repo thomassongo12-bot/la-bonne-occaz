@@ -6,8 +6,8 @@ class ContactController extends BaseController {
     public function index($param = null): void {
         $settings = new SiteSettings();
         $this->render('contact/index', [
-            'title'    => 'Contact - La Bonne Occaz',
-            'metaDesc' => 'Contactez La Bonne Occaz pour toute question ou pour prendre rendez-vous.',
+            'title'    => 'Contact - Centre de l\'Occaz',
+            'metaDesc' => 'Contactez Centre de l\'Occaz pour toute question ou pour prendre rendez-vous.',
             'settings' => $settings,
             'flash'    => $this->getFlash(),
             'csrf'     => $this->csrfToken(),

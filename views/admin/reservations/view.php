@@ -68,7 +68,7 @@
                 </form>
 
                 <div class="mt-3 d-flex gap-2">
-                    <a href="mailto:<?= htmlspecialchars($item['email']) ?>?subject=Votre réservation - La Bonne Occaz"
+                    <a href="mailto:<?= htmlspecialchars($item['email']) ?>?subject=Votre réservation - Centre de l'Occaz"
                        class="btn btn-outline-primary flex-fill">
                         <i class="fas fa-envelope me-1"></i>Email client
                     </a>

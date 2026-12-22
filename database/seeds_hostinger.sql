@@ -1,5 +1,5 @@
 -- ============================================================
--- La Bonne Occaz - Données initiales pour HOSTINGER
+-- Centre de l'Occaz - Données initiales pour HOSTINGER
 -- ⚠️  PAS de USE ni CREATE DATABASE — sélectionnez votre BDD dans phpMyAdmin
 -- Importez ce fichier APRÈS schema_hostinger.sql
 -- ============================================================
@@ -12,11 +12,11 @@ SET NAMES utf8mb4;
 INSERT IGNORE INTO `admins` (`username`, `email`, `password`, `role`, `first_name`, `last_name`)
 VALUES (
     'admin',
-    'admin@labonneoccaz.fr',
+    'admin@centreoccaz.fr',
     '$2y$12$bP5jYcsNbCo2LO0BJYp6P.7IBihamDjpxIUawWjUU0lmhjXMVpLfK',
     'super_admin',
     'Admin',
-    'LBO'
+    'CDO'
 );
 UPDATE `admins` SET `password` = '$2y$12$bP5jYcsNbCo2LO0BJYp6P.7IBihamDjpxIUawWjUU0lmhjXMVpLfK'
 WHERE `username` = 'admin';
@@ -76,7 +76,7 @@ INSERT IGNORE INTO `brands` (`name`, `slug`, `sort_order`) VALUES
 -- Témoignages
 -- ============================================================
 INSERT INTO `testimonials` (`author`,`location`,`rating`,`content`,`vehicle_ref`,`is_active`,`sort_order`) VALUES
-('Thomas M.','Annemasse',5,'Service impeccable, véhicule exactement tel que décrit. L''équipe a pris le temps de tout expliquer. Je recommande vivement La Bonne Occaz.','Volkswagen Golf 8',1,1),
+('Thomas M.','Annemasse',5,'Service impeccable, véhicule exactement tel que décrit. L''équipe a pris le temps de tout expliquer. Je recommande vivement Centre de l''Occaz.','Volkswagen Golf 8',1,1),
 ('Sophie L.','Genève',5,'Très bon accueil, dossier traité rapidement. La voiture était prête à temps, propre et vérifiée. Un vrai plaisir.','BMW Série 3',1,2),
 ('Marc D.','Annecy',4,'Bonne expérience dans l''ensemble. Véhicule bien présenté, vendeurs à l''écoute. Je reviendrai pour mon prochain achat.','Peugeot 3008',1,3),
 ('Julie R.','Thonon-les-Bains',5,'Première voiture achetée en dépôt-vente, tout s''est passé parfaitement. Merci pour l''accompagnement.','Renault Clio 5',1,4),
@@ -86,21 +86,21 @@ INSERT INTO `testimonials` (`author`,`location`,`rating`,`content`,`vehicle_ref`
 -- Paramètres du site
 -- ============================================================
 INSERT IGNORE INTO `site_settings` (`setting_key`,`setting_val`,`setting_type`,`label`,`group_name`) VALUES
-('site_name',              'La Bonne Occaz',                           'text',    'Nom du site',               'general'),
+('site_name',              'Centre de l''Occaz',                           'text',    'Nom du site',               'general'),
 ('logo_url',               '',                                         'image',   'Logo du site',              'branding'),
 ('favicon_url',            '',                                         'image',   'Favicon',                   'branding'),
-('logo_text',              'La Bonne Occaz',                           'text',    'Texte logo (si pas image)',  'branding'),
+('logo_text',              'Centre de l''Occaz',                           'text',    'Texte logo (si pas image)',  'branding'),
 ('contact_phone',          '04 50 XX XX XX',                           'text',    'Téléphone',                 'contact'),
-('contact_email',          'contact@labonneoccaz.fr',                  'text',    'Email de contact',          'contact'),
+('contact_email',          'contact@centreoccaz.fr',                  'text',    'Email de contact',          'contact'),
 ('contact_address',        '12 Rue de l''Industrie, 74100 Annemasse',  'text',    'Adresse',                   'contact'),
 ('contact_hours',          'Lun-Sam : 9h00 - 18h30',                   'text',    'Horaires',                  'contact'),
 ('whatsapp_number',        '33450XXXXXX',                              'text',    'Numéro WhatsApp',           'contact'),
 ('tiktok_url',             '',                                         'text',    'TikTok',                    'social'),
 ('hero_title',             'Votre prochaine voiture vous attend',       'text',    'Titre Hero',                'homepage'),
 ('hero_subtitle',          'Découvrez notre sélection de véhicules d''occasion soigneusement sélectionnés', 'textarea','Sous-titre Hero','homepage'),
-('about_text',             'La Bonne Occaz est votre partenaire de confiance pour l''achat et la vente de véhicules d''occasion.', 'textarea','Texte À propos','about'),
+('about_text',             'Centre de l''Occaz est votre partenaire de confiance pour l''achat et la vente de véhicules d''occasion.', 'textarea','Texte À propos','about'),
 ('google_maps_embed',      '',                                         'textarea','Code embed Google Maps',    'contact'),
-('meta_title_home',        'La Bonne Occaz - Véhicules d''occasion de qualité','text','Meta title accueil','seo'),
+('meta_title_home',        'Centre de l''Occaz - Véhicules d''occasion de qualité','text','Meta title accueil','seo'),
 ('meta_desc_home',         'Votre spécialiste en véhicules d''occasion multimarques. Large choix, prix transparents, service de qualité.','textarea','Meta description accueil','seo'),
 ('reservation_conditions', 'Pour réserver ce véhicule, vous devez :\n\n1. Verser un acompte de 300 € non remboursable en cas de désistement.\n2. Vous présenter avec une pièce d''identité valide.\n3. Confirmer votre réservation dans les 24h suivant votre demande.\n4. Le véhicule sera réservé pour vous pendant 72h après confirmation.','textarea','Conditions de réservation','reservation'),
 ('reservation_deposit',    '300',                                      'text',    'Montant acompte (€)',        'reservation'),

@@ -1,18 +1,18 @@
-USE `labonneoccaz`;
+USE `centreoccaz`;
 
 -- ============================================================
--- Données initiales
+-- Centre de l'Occaz - Données initiales
 -- ============================================================
 
 -- Admin par défaut — MOT DE PASSE : Admin2024 (à changer après la première connexion)
 INSERT IGNORE INTO `admins` (`username`, `email`, `password`, `role`, `first_name`, `last_name`)
 VALUES (
     'admin',
-    'admin@labonneoccaz.fr',
+    'admin@centreoccaz.fr',
     '$2y$12$bP5jYcsNbCo2LO0BJYp6P.7IBihamDjpxIUawWjUU0lmhjXMVpLfK',
     'super_admin',
     'Admin',
-    'LBO'
+    'CDO'
 );
 
 -- Si la table existe déjà, forcer la mise à jour du mot de passe
@@ -241,7 +241,7 @@ VALUES
 
 -- Témoignages
 INSERT INTO `testimonials` (`author`, `location`, `rating`, `content`, `vehicle_ref`, `is_active`, `sort_order`) VALUES
-('Thomas M.', 'Annemasse', 5, 'Service impeccable, véhicule exactement tel que décrit. L\'équipe a pris le temps de tout expliquer. Je recommande vivement La Bonne Occaz pour l\'achat d\'un véhicule d\'occasion.', 'Volkswagen Golf 8', 1, 1),
+('Thomas M.', 'Annemasse', 5, 'Service impeccable, véhicule exactement tel que décrit. L\'équipe a pris le temps de tout expliquer. Je recommande vivement Centre de l\'Occaz pour l\'achat d\'un véhicule d\'occasion.', 'Volkswagen Golf 8', 1, 1),
 ('Sophie L.', 'Genève', 5, 'Très bon accueil, dossier traité rapidement. La voiture était prête à temps, propre et vérifiée. Un vrai plaisir de faire affaire avec des professionnels sérieux.', 'BMW Série 3', 1, 2),
 ('Marc D.', 'Annecy', 4, 'Bonne expérience dans l\'ensemble. Véhicule bien présenté, vendeurs à l\'écoute. Je reviendrai pour mon prochain achat.', 'Peugeot 3008', 1, 3),
 ('Julie R.', 'Thonon-les-Bains', 5, 'Première voiture achetée en dépôt-vente, tout s\'est passé parfaitement. Merci pour l\'accompagnement dans les démarches administratives.', 'Renault Clio 5', 1, 4),
@@ -249,10 +249,10 @@ INSERT INTO `testimonials` (`author`, `location`, `rating`, `content`, `vehicle_
 
 -- Paramètres du site
 INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_val`, `setting_type`, `label`, `group_name`) VALUES
-('site_name',         'La Bonne Occaz',                         'text',     'Nom du site',              'general'),
-('site_tagline',      'Votre spécialiste en véhicules d\'occasion de qualité', 'text', 'Slogan du site', 'general'),
+('site_name',         'Centre de l\'Occaz',                         'text',     'Nom du site',              'general'),
+('site_tagline',      'Votre centre de véhicules d\'occasion', 'text', 'Slogan du site', 'general'),
 ('contact_phone',     '04 50 XX XX XX',                         'text',     'Téléphone',                'contact'),
-('contact_email',     'contact@labonneoccaz.fr',                'text',     'Email de contact',         'contact'),
+('contact_email',     'contact@centreoccaz.fr',                'text',     'Email de contact',         'contact'),
 ('contact_address',   '12 Rue de l\'Industrie, 74100 Annemasse','text',     'Adresse',                  'contact'),
 ('contact_hours',     'Lun-Sam : 9h00 - 18h30',                 'text',     'Horaires',                 'contact'),
 ('whatsapp_number',   '33450XXXXXX',                            'text',     'Numéro WhatsApp',          'contact'),
@@ -261,7 +261,7 @@ INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_val`, `setting_type`
 ('youtube_url',       '',                                       'text',     'YouTube',                  'social'),
 ('hero_title',        'Votre prochaine voiture vous attend',    'text',     'Titre Hero',               'homepage'),
 ('hero_subtitle',     'Découvrez notre sélection de véhicules d\'occasion soigneusement sélectionnés', 'textarea', 'Sous-titre Hero', 'homepage'),
-('about_text',        'La Bonne Occaz est votre partenaire de confiance pour l\'achat et la vente de véhicules d\'occasion. Notre équipe de professionnels passionnés vous accompagne à chaque étape.', 'textarea', 'Texte À propos', 'about'),
+('about_text',        'Centre de l\'Occaz est votre partenaire de confiance pour l\'achat et la vente de véhicules d\'occasion. Notre équipe de professionnels passionnés vous accompagne à chaque étape.', 'textarea', 'Texte À propos', 'about'),
 ('google_maps_embed',  '',                                       'textarea', 'Code embed Google Maps',   'contact'),
-('meta_title_home',   'La Bonne Occaz - Véhicules d\'occasion de qualité', 'text', 'Meta title accueil', 'seo'),
-('meta_desc_home',    'La Bonne Occaz, votre spécialiste en véhicules d\'occasion multimarques. Large choix, prix transparents, service de qualité.', 'textarea', 'Meta description accueil', 'seo');
+('meta_title_home',   'Centre de l\'Occaz - Véhicules d\'occasion de qualité', 'text', 'Meta title accueil', 'seo'),
+('meta_desc_home',    'Centre de l\'Occaz, votre spécialiste en véhicules d\'occasion multimarques. Large choix, prix transparents, service de qualité.', 'textarea', 'Meta description accueil', 'seo');

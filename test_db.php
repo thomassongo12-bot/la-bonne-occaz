@@ -10,8 +10,8 @@
 
 // Remplacez ces valeurs par celles de votre hPanel Hostinger
 $host     = 'localhost';          // toujours localhost sur Hostinger mutualisé
-$dbname   = 'VOTRE_NOM_BDD';     // ex: u123456789_labonneoccaz
-$user     = 'VOTRE_UTILISATEUR';  // ex: u123456789_lbouser
+$dbname   = 'VOTRE_NOM_BDD';     // ex: u123456789_centreoccaz
+$user     = 'VOTRE_UTILISATEUR';  // ex: u123456789_cdouser
 $password = 'VOTRE_MOT_DE_PASSE';
 
 echo '<h2>Diagnostic connexion BDD</h2>';

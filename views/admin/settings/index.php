@@ -2,11 +2,11 @@
 // Pré-extraire les valeurs branding
 $logoUrl    = '';
 $faviconUrl = '';
-$logoText   = 'La Bonne Occaz';
+$logoText   = 'Centre de l\'Occaz';
 foreach ($groups['branding'] ?? [] as $s) {
     if ($s['setting_key'] === 'logo_url')    $logoUrl    = $s['setting_val'] ?? '';
     if ($s['setting_key'] === 'favicon_url') $faviconUrl = $s['setting_val'] ?? '';
-    if ($s['setting_key'] === 'logo_text')   $logoText   = $s['setting_val'] ?? 'La Bonne Occaz';
+    if ($s['setting_key'] === 'logo_text')   $logoText   = $s['setting_val'] ?? 'Centre de l\'Occaz';
 }
 ?>
 
@@ -80,7 +80,7 @@ foreach ($groups['branding'] ?? [] as $s) {
                                 <i class="fas fa-font me-1"></i>Texte affiché si pas d'image
                             </label>
                             <input type="text" name="logo_text" class="form-control form-control-sm"
-                                   value="<?= htmlspecialchars($logoText) ?>" placeholder="La Bonne Occaz">
+                                   value="<?= htmlspecialchars($logoText) ?>" placeholder="Centre de l'Occaz">
                         </div>
                     </div>
                 </div>

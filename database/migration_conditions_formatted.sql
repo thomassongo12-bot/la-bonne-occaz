@@ -9,7 +9,7 @@ SET NAMES utf8mb4;
 UPDATE `site_settings` SET `setting_val` =
 '## Conditions Générales de Réservation
 
-*La Bonne Occaz s\'engage à vous offrir un service transparent et professionnel à chaque étape de votre réservation.*
+*Centre de l\'Occaz s\'engage à vous offrir un service transparent et professionnel à chaque étape de votre réservation.*
 
 ### 1. Objet de la réservation
 La présente procédure de réservation vous permet de **bloquer un véhicule** de notre parc dans l\'attente de la finalisation de votre achat. Elle ne constitue pas un contrat de vente définitif.
@@ -28,14 +28,14 @@ Vous vous engagez à :
 - Confirmer votre réservation dans les **24 heures** suivant votre demande
 - Respecter le rendez-vous convenu ou nous prévenir dans les meilleurs délais
 
-### 5. Obligations de La Bonne Occaz
+### 5. Obligations de Centre de l\'Occaz
 Nous nous engageons à :
 - Maintenir le véhicule **réservé et non visible** à la vente pendant la durée convenue
 - Vous transmettre l\'ensemble des **documents relatifs au véhicule** avant la signature
 - Assurer un **accompagnement personnalisé** jusqu\'à la remise des clés
 
 ### 6. Annulation
-Toute demande d\'annulation doit être formulée par écrit (email ou message) dans les délais convenus. La Bonne Occaz se réserve le droit d\'annuler une réservation en cas de force majeure ou d\'indisponibilité du véhicule, auquel cas l\'acompte vous sera intégralement restitué.
+Toute demande d\'annulation doit être formulée par écrit (email ou message) dans les délais convenus. Centre de l\'Occaz se réserve le droit d\'annuler une réservation en cas de force majeure ou d\'indisponibilité du véhicule, auquel cas l\'acompte vous sera intégralement restitué.
 
 *Pour toute question, notre équipe reste disponible par téléphone ou par email.*'
 WHERE `setting_key` = 'reservation_conditions';
@@ -43,7 +43,7 @@ WHERE `setting_key` = 'reservation_conditions';
 UPDATE `site_settings` SET `setting_val` =
 '## Conditions de Livraison des Véhicules
 
-*Afin de vous garantir une expérience d\'achat confortable et simplifiée, La Bonne Occaz propose un service de livraison directement à l\'adresse de votre choix, confié à un prestataire logistique professionnel partenaire.*
+*Afin de vous garantir une expérience d\'achat confortable et simplifiée, Centre de l\'Occaz propose un service de livraison directement à l\'adresse de votre choix, confié à un prestataire logistique professionnel partenaire.*
 
 ### 1. Délai de livraison
 La livraison du véhicule s\'effectue généralement dans un délai de **24 à 48 heures** suivant :
@@ -69,7 +69,7 @@ Lors de la livraison, vous êtes invité à vérifier :
 *Toute réserve doit être signalée immédiatement au livreur et notifiée par écrit à notre équipe dans les 24 heures suivant la livraison.*
 
 ### 5. Notre engagement
-La Bonne Occaz s\'engage à vous garantir une livraison **professionnelle, sécurisée et transparente**, avec un accompagnement continu jusqu\'à la réception de votre véhicule.
+Centre de l\'Occaz s\'engage à vous garantir une livraison **professionnelle, sécurisée et transparente**, avec un accompagnement continu jusqu\'à la réception de votre véhicule.
 
 *Notre équipe reste joignable à tout moment durant le processus de livraison.*'
 WHERE `setting_key` = 'delivery_conditions';

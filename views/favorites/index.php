@@ -39,7 +39,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const ids = JSON.parse(localStorage.getItem('lbo_favorites') || '[]');
+    const ids = JSON.parse(localStorage.getItem('cdo_favorites') || '[]');
     const loading = document.getElementById('favoritesLoading');
     const empty   = document.getElementById('favoritesEmpty');
     const grid    = document.getElementById('favoritesGrid');
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 grid.insertAdjacentHTML('beforeend', buildCard(v));
             });
             // Rebind favorite buttons
-            if (window.LBO) window.LBO.initFavorites();
+            if (window.CDO) window.CDO.initFavorites();
         })
         .catch(() => {
             loading.style.display = 'none';
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('clearFavoritesBtn')?.addEventListener('click', () => {
         if (confirm('Vider tous vos favoris ?')) {
-            localStorage.removeItem('lbo_favorites');
+            localStorage.removeItem('cdo_favorites');
             location.reload();
         }
     });

@@ -1,6 +1,6 @@
 <?php
 /**
- * La Bonne Occaz — Connexion BDD PRODUCTION (Hostinger)
+ * Centre de l'Occaz — Connexion BDD PRODUCTION (Hostinger)
  * Renommez ce fichier en database.php et remplissez vos infos Hostinger
  */
 
@@ -15,8 +15,8 @@ class Database {
     // ⚠️ Remplacez par vos vraies valeurs Hostinger
     // Trouvez-les dans : hPanel > Bases de données > MySQL
     private static string $host     = 'localhost';          // toujours localhost sur Hostinger
-    private static string $dbname   = 'u123456789_lbo';     // ex: u123456789_labonneoccaz
-    private static string $user     = 'u123456789_lbo';     // ex: u123456789_lbouser
+    private static string $dbname   = 'u123456789_cdo';     // ex: u123456789_centreoccaz
+    private static string $user     = 'u123456789_cdo';     // ex: u123456789_cdouser
     private static string $password = 'VotreMotDePasseBDD'; // mot de passe BDD Hostinger
     private static string $charset  = 'utf8mb4';
 

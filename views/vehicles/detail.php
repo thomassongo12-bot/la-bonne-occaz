@@ -46,7 +46,7 @@ $schema = [
             : 'https://schema.org/OutOfStock',
         'seller' => [
             '@type' => 'AutoDealer',
-            'name'  => 'La Bonne Occaz',
+            'name'  => 'Centre de l\'Occaz',
             'url'   => BASE_URL,
             'telephone' => cfg_phone(),
             'address' => [
@@ -305,7 +305,7 @@ $schema = array_filter($schema, fn($v) => $v !== null && $v !== '');
         <div class="seller-info">
             <div class="seller-avatar"><i class="fas fa-store"></i></div>
             <div>
-                <div class="seller-name">La Bonne Occaz</div>
+                <div class="seller-name">Centre de l'Occaz</div>
                 <div class="seller-location"><i class="fas fa-map-marker-alt me-1"></i><?= htmlspecialchars(cfg_address()) ?></div>
                 <div class="seller-hours"><i class="fas fa-clock me-1"></i><?= htmlspecialchars(cfg_hours()) ?></div>
             </div>

@@ -1,5 +1,5 @@
 /**
- * La Bonne Occaz - JS Admin
+ * Centre de l'Occaz - JS Admin
  */
 'use strict';
 

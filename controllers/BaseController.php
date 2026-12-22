@@ -1,6 +1,6 @@
 <?php
 /**
- * Contrôleur de base - La Bonne Occaz
+ * Contrôleur de base - Centre de l'Occaz
  */
 abstract class BaseController {
 

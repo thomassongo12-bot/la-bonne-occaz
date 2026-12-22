@@ -1,8 +1,8 @@
-# La Bonne Occaz — Documentation d'installation et d'administration
+# Centre de l'Occaz — Documentation d'installation et d'administration
 
 ## Présentation
 
-**La Bonne Occaz** est un site web professionnel de vente de véhicules d'occasion.  
+**Centre de l'Occaz** est un site web professionnel de vente de véhicules d'occasion.  
 Stack : PHP 8.2+ · MySQL · PDO · Bootstrap 5 · Vanilla JS · Architecture MVC.
 
 ---
@@ -22,7 +22,7 @@ Stack : PHP 8.2+ · MySQL · PDO · Bootstrap 5 · Vanilla JS · Architecture MV
 Copiez le dossier dans le répertoire web d'Apache :
 
 ```
-C:\xampp\htdocs\bon-occaz\
+C:\xampp\htdocs\centre-occaz\
 ```
 
 ### 2. Créer la base de données
@@ -43,7 +43,7 @@ mysql -u root -p < database/seeds.sql
 Éditez `config/database.php` et adaptez si besoin :
 ```php
 private static string $host     = 'localhost';
-private static string $dbname   = 'labonneoccaz';
+private static string $dbname   = 'centreoccaz';
 private static string $user     = 'root';
 private static string $password = '';
 ```
@@ -71,18 +71,18 @@ Sous Windows avec XAMPP, c'est généralement le cas par défaut.
 
 | URL | Description |
 |-----|-------------|
-| `http://localhost/bon-occaz/` | Site public - Accueil |
-| `http://localhost/bon-occaz/vehicules` | Catalogue véhicules |
-| `http://localhost/bon-occaz/vendre` | Formulaire dépôt-vente |
-| `http://localhost/bon-occaz/contact` | Page contact |
-| `http://localhost/bon-occaz/favoris` | Mes favoris |
-| `http://localhost/bon-occaz/admin` | Administration |
+| `http://localhost/centre-occaz/` | Site public - Accueil |
+| `http://localhost/centre-occaz/vehicules` | Catalogue véhicules |
+| `http://localhost/centre-occaz/vendre` | Formulaire dépôt-vente |
+| `http://localhost/centre-occaz/contact` | Page contact |
+| `http://localhost/centre-occaz/favoris` | Mes favoris |
+| `http://localhost/centre-occaz/admin` | Administration |
 
 ---
 
 ## Connexion à l'administration
 
-**URL :** `http://localhost/bon-occaz/admin`
+**URL :** `http://localhost/centre-occaz/admin`
 
 | Champ | Valeur |
 |-------|--------|
@@ -122,7 +122,7 @@ Sous Windows avec XAMPP, c'est généralement le cas par défaut.
 ## Structure des fichiers
 
 ```
-bon-occaz/
+centre-occaz/
 ├── config/           → Configuration (DB, app)
 ├── controllers/      → Contrôleurs MVC
 │   └── admin/        → Contrôleurs administration

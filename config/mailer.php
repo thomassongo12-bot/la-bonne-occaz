@@ -1,6 +1,6 @@
 <?php
 /**
- * La Bonne Occaz — Mailer SMTP
+ * Centre de l'Occaz — Mailer SMTP
  *
  * Utilise SMTP authentifié Hostinger (smtp.hostinger.com:465 SSL)
  * pour garantir la délivrabilité et éviter les spams.
@@ -8,7 +8,7 @@
  * Configuration : Admin → Paramètres → Email (ou variables d'env)
  * - SMTP_HOST     : smtp.hostinger.com
  * - SMTP_PORT     : 465
- * - SMTP_USER     : votre email Hostinger (ex: contact@labonneoccaz.fr)
+ * - SMTP_USER     : votre email Hostinger (ex: contact@centreoccaz.fr)
  * - SMTP_PASS     : mot de passe de votre boîte email Hostinger
  */
 class Mailer {
@@ -137,9 +137,9 @@ class Mailer {
         $expect('354');
 
         // Construction du message RFC 2822
-        $msgId   = '<' . uniqid('lbo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'labonneoccaz.fr') . '>';
+        $msgId   = '<' . uniqid('cdo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'centreoccaz.fr') . '>';
         $headers = [
-            "From: La Bonne Occaz <{$from}>",
+            "From: Centre de l'Occaz <{$from}>",
             "To: {$to}",
             "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=",
             "Date: " . date('r'),
@@ -147,7 +147,7 @@ class Mailer {
             "MIME-Version: 1.0",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Transfer-Encoding: base64",
-            "X-Mailer: LaBonneOccaz/2.0",
+            "X-Mailer: CentreOccaz/2.0",
         ];
         if ($replyTo && $replyTo !== $from) {
             $headers[] = "Reply-To: {$replyTo}";
@@ -168,16 +168,16 @@ class Mailer {
      * Fallback mail() si SMTP non configuré.
      */
     private static function sendFallback(string $to, string $subject, string $html, string $from, string $replyTo): bool {
-        $msgId   = '<' . uniqid('lbo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'labonneoccaz.fr') . '>';
+        $msgId   = '<' . uniqid('cdo', true) . '@' . (parse_url(BASE_URL, PHP_URL_HOST) ?: 'centreoccaz.fr') . '>';
         $headers = implode("\r\n", array_filter([
             "MIME-Version: 1.0",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Transfer-Encoding: base64",
-            "From: La Bonne Occaz <{$from}>",
+            "From: Centre de l'Occaz <{$from}>",
             $replyTo && $replyTo !== $from ? "Reply-To: {$replyTo}" : '',
             "Message-ID: {$msgId}",
             "Date: " . date('r'),
-            "X-Mailer: LaBonneOccaz/2.0",
+            "X-Mailer: CentreOccaz/2.0",
         ]));
         return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($html)), $headers);
     }
@@ -202,9 +202,9 @@ class Mailer {
   .foot{background:#1d1d1b;padding:16px 32px;color:rgba(255,255,255,.5);font-size:.78rem;text-align:center}
 </style></head><body>
 <div class="wrap">
-  <div class="head"><h1>La Bonne Occaz</h1><p>' . htmlspecialchars($title) . '</p></div>
+  <div class="head"><h1>Centre de l'Occaz</h1><p>' . htmlspecialchars($title) . '</p></div>
   <div class="body">' . $content . '</div>
-  <div class="foot">La Bonne Occaz &mdash; ' . htmlspecialchars(cfg_address()) . '<br>' . htmlspecialchars(cfg_phone()) . ' &mdash; ' . htmlspecialchars(cfg_email()) . '</div>
+  <div class="foot">Centre de l'Occaz &mdash; ' . htmlspecialchars(cfg_address()) . '<br>' . htmlspecialchars(cfg_phone()) . ' &mdash; ' . htmlspecialchars(cfg_email()) . '</div>
 </div></body></html>';
     }
 
@@ -258,7 +258,7 @@ class Mailer {
           <div class='row'><span class='label'>Prix :</span><span class='val'>$price</span></div>
         </div>
         <p>Pour toute question : <strong>$phone</strong></p>
-        <p>Merci de votre confiance,<br><strong>L'équipe La Bonne Occaz</strong></p>";
+        <p>Merci de votre confiance,<br><strong>L'équipe Centre de l'Occaz</strong></p>";
 
         return self::wrap("Confirmation de réservation", $content);
     }
@@ -369,7 +369,7 @@ class Mailer {
           <div class='row'><span class='label'>Prix :</span><span class='val'>$price</span></div>
         </div>
         <p>Pour toute question : <strong>$phone</strong></p>
-        <p>Merci de votre confiance,<br><strong>L'équipe La Bonne Occaz</strong></p>";
+        <p>Merci de votre confiance,<br><strong>L'équipe Centre de l'Occaz</strong></p>";
 
         return self::wrap("Confirmation de commande", $content);
     }

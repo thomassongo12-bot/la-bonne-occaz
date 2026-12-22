@@ -1,12 +1,12 @@
 <?php
 /**
- * La Bonne Occaz - Connexion BDD
+ * Centre de l'Occaz - Connexion BDD
  * Copiez ce fichier en database.php et adaptez les valeurs
  */
 class Database {
     private static ?PDO $instance = null;
     private static string $host     = 'localhost';
-    private static string $dbname   = 'labonneoccaz';
+    private static string $dbname   = 'centreoccaz';
     private static string $user     = 'root';
     private static string $password = '';   // ← à modifier
     private static string $charset  = 'utf8mb4';

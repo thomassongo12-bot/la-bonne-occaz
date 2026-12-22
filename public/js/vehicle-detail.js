@@ -1,5 +1,5 @@
 /**
- * La Bonne Occaz — Galerie véhicule v5
+ * Centre de l'Occaz — Galerie véhicule v5
  */
 'use strict';
 

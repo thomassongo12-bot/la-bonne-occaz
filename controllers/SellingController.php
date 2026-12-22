@@ -10,8 +10,8 @@ class SellingController extends BaseController {
         $brands        = (new Brand())->getAll();
 
         $this->render('selling/index', [
-            'title'        => 'Vendre / Déposer mon véhicule - La Bonne Occaz',
-            'metaDesc'     => 'Proposez votre véhicule en dépôt-vente ou vendez-le directement à La Bonne Occaz.',
+            'title'        => 'Vendre / Déposer mon véhicule - Centre de l\'Occaz',
+            'metaDesc'     => 'Proposez votre véhicule en dépôt-vente ou vendez-le directement à Centre de l\'Occaz.',
             'fuel_types'   => $fuel_types,
             'transmissions'=> $transmissions,
             'brands'       => $brands,

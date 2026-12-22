@@ -1,4 +1,4 @@
-name: 🚀 Deploy to Hostinger
+name: 🚀 Deploy to o2switch
 
 on:
   push:
@@ -7,29 +7,32 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    name: Deploy via FTP
-    
+    name: Deploy via SSH/rsync
+
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@v4
 
-      - name: 🚀 FTP Deploy to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./
-          server-dir: /public_html/
-          # Fichiers à NE PAS envoyer sur le serveur
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            config/database.php
-            config/database.example.php
-            config/database.prod.example.php
-            test_db.php
-            index.prod.php
-            DEPLOIEMENT_HOSTINGER.md
-            *.md
+      - name: 🔑 Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: 🚀 Deploy via rsync
+        run: |
+          rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='config/database.php' \
+            --exclude='config/database.prod.example.php' \
+            --exclude='config/database.example.php' \
+            --exclude='test_db.php' \
+            --exclude='index.prod.php' \
+            --exclude='*.md' \
+            --exclude='node_modules/' \
+            ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
+
+      - name: ✅ Deployment complete
+        run: echo "Déploiement terminé avec succès sur o2switch"

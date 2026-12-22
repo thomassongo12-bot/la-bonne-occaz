@@ -131,7 +131,7 @@
                         width="100%" height="250"
                         style="border:0; border-radius: 12px;"
                         loading="lazy"
-                        title="Localisation La Bonne Occaz">
+                        title="Localisation Centre de l'Occaz">
                     </iframe>
                     <small class="text-muted d-block mt-1">
                         <a href="https://www.openstreetmap.org/?mlat=46.2&mlon=6.25#map=14/46.2/6.25" target="_blank">

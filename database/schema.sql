@@ -1,13 +1,13 @@
 -- ============================================================
--- La Bonne Occaz - Schéma de base de données
+-- Centre de l'Occaz - Schéma de base de données
 -- MySQL 5.7+ / 8.0+
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `labonneoccaz`
+CREATE DATABASE IF NOT EXISTS `centreoccaz`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
-USE `labonneoccaz`;
+USE `centreoccaz`;
 
 -- ============================================================
 -- TABLE : admins

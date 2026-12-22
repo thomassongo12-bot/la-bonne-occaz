@@ -56,7 +56,14 @@ class OrderController extends BaseController {
         Mailer::send(cfg_email(), "Commande #{$id} — {$brand}", $htmlAdmin, $email);
 
         $htmlClient = Mailer::orderClient($vehicle, $fn);
-        Mailer::send($email, "Votre demande de commande — La Bonne Occaz", $htmlClient, cfg_email());
+        Mailer::send($email, "Votre demande de commande — Centre de l'Occaz", $htmlClient, cfg_email());
+
+        // Notification push admin
+        OneSignalNotifier::send(
+            "🛒 Nouvelle commande #{$id}",
+            "{$brand} — {$fn} {$ln}",
+            '/admin/commandes/view/' . $id
+        );
 
         $this->json(['success' => true, 'message' => 'Votre demande a bien été enregistrée. Nous vous contacterons rapidement.']);
     }

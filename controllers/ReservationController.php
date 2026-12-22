@@ -87,6 +87,14 @@ class ReservationController extends BaseController {
         // Confirmation client
         $this->confirmClient($vehicle);
 
+        // Notification push admin
+        $brand = ($vehicle['brand_name'] ?? '') . ' ' . $vehicle['model'];
+        OneSignalNotifier::send(
+            "📅 Nouvelle réservation #{$id}",
+            "{$brand} — " . $this->sanitize($_POST['first_name'] ?? '') . ' ' . $this->sanitize($_POST['last_name'] ?? ''),
+            '/admin/reservations/view/' . $id
+        );
+
         // Passer le véhicule en "réservé"
         $vehicleModel->updateStatus($vehicle['id'], 'reserved');
 
@@ -122,7 +130,7 @@ class ReservationController extends BaseController {
         $html = Mailer::reservationClient($vehicle, $_POST);
         Mailer::send(
             $to,
-            "Confirmation de votre réservation — La Bonne Occaz",
+            "Confirmation de votre réservation — Centre de l'Occaz",
             $html,
             cfg_email()
         );

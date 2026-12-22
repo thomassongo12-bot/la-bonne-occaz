@@ -14,7 +14,7 @@
                         <div class="logo-wrapper mb-3">
                             <span class="logo-icon"><i class="fas fa-car-side"></i></span>
                             <div class="logo-text">
-                                <span class="logo-name">La Bonne Occaz</span>
+                                <span class="logo-name">Centre de l'Occaz</span>
                                 <span class="logo-tagline">Véhicules d'occasion</span>
                             </div>
                         </div>
@@ -108,10 +108,10 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6">
-                    <p class="mb-0">&copy; <?= date('Y') ?> La Bonne Occaz. Tous droits réservés.</p>
+                    <p class="mb-0">&copy; <?= date('Y') ?> Centre de l'Occaz. Tous droits réservés.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
-                    <span class="footer-legal-link">&copy; <?= date('Y') ?> La Bonne Occaz. Tous droits réservés.</span>
+                    <span class="footer-legal-link">&copy; <?= date('Y') ?> Centre de l'Occaz. Tous droits réservés.</span>
                 </div>
             </div>
         </div>

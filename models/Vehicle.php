@@ -1,6 +1,6 @@
 <?php
 /**
- * Modèle Vehicle - La Bonne Occaz
+ * Modèle Vehicle - Centre de l'Occaz
  */
 class Vehicle {
     private PDO $db;

@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title ?? 'Administration') ?> | La Bonne Occaz</title>
+    <title><?= htmlspecialchars($title ?? 'Administration') ?> | Centre de l'Occaz</title>
     <meta name="robots" content="noindex, nofollow">
     <?php
     try {
         $_adminSettings = new SiteSettings();
         $_adminFavicon  = $_adminSettings->get('favicon_url');
         $_adminLogo     = $_adminSettings->get('logo_url');
-        $_adminLogoText = $_adminSettings->get('logo_text', 'La Bonne Occaz');
+        $_adminLogoText = $_adminSettings->get('logo_text', 'Centre de l\'Occaz');
     } catch(Exception $e) {
         $_adminFavicon = $_adminLogo = '';
-        $_adminLogoText = 'La Bonne Occaz';
+        $_adminLogoText = 'Centre de l\'Occaz';
     }
     ?>
     <?php if ($_adminFavicon): ?>

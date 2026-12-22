@@ -1,5 +1,5 @@
 -- ============================================================
--- La Bonne Occaz - Schéma pour HOSTINGER
+-- Centre de l'Occaz - Schéma pour HOSTINGER
 -- ⚠️  PAS de CREATE DATABASE ni USE — déjà sélectionnée dans phpMyAdmin
 -- MySQL 5.7+ / 8.0+   Encodage : utf8mb4
 -- ============================================================

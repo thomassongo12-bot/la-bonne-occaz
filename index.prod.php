@@ -1,6 +1,6 @@
 <?php
 /**
- * La Bonne Occaz — Point d'entrée PRODUCTION (Hostinger)
+ * Centre de l'Occaz — Point d'entrée PRODUCTION (Hostinger)
  * 
  * Sur Hostinger, les fichiers vont dans public_html/
  * Ce fichier doit être renommé index.php et placé dans public_html/
@@ -24,8 +24,8 @@ $_scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' 
 $_host   = $_SERVER['HTTP_HOST'] ?? 'votredomaine.com';
 define('BASE_URL', $_scheme . '://' . $_host);    // ← pas de sous-dossier en prod
 
-define('SITE_NAME', 'La Bonne Occaz');
-define('SITE_DESCRIPTION', 'Votre spécialiste en véhicules d\'occasion de qualité');
+define('SITE_NAME', 'Centre de l\'Occaz');
+define('SITE_DESCRIPTION', 'Votre centre de véhicules d\'occasion');
 define('VIEWS_PATH',   ROOT_PATH . '/views');
 define('UPLOADS_PATH', __DIR__ . '/uploads');      // dans public_html/uploads/
 define('UPLOADS_URL',  BASE_URL . '/uploads');
@@ -35,7 +35,7 @@ define('ADMIN_PER_PAGE',    20);
 define('MAX_FILE_SIZE',     5 * 1024 * 1024);
 define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'webp', 'gif']);
 
-define('CONTACT_EMAIL',   'contact@labonneoccaz.fr');
+define('CONTACT_EMAIL',   'contact@centreoccaz.fr');
 define('CONTACT_PHONE',   '04 50 XX XX XX');
 define('CONTACT_ADDRESS', '12 Rue de l\'Industrie, 74100 Annemasse');
 define('CONTACT_HOURS',   'Lun-Sam : 9h00 - 18h30');

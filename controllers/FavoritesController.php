@@ -7,7 +7,7 @@ class FavoritesController extends BaseController {
         // Les favoris sont gérés côté client (localStorage)
         // Cette page sert juste de conteneur
         $this->render('favorites/index', [
-            'title'    => 'Mes favoris - La Bonne Occaz',
+            'title'    => 'Mes favoris - Centre de l\'Occaz',
             'metaDesc' => 'Retrouvez tous vos véhicules favoris sauvegardés.',
         ]);
     }

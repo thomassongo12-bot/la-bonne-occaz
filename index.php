@@ -1,6 +1,6 @@
 <?php
 /**
- * La Bonne Occaz - Routeur principal
+ * Centre de l'Occaz - Routeur principal
  */
 
 // Sessions : forcer un chemin valide sur tous les hébergements
@@ -14,12 +14,12 @@ if (session_status() === PHP_SESSION_NONE) {
 define('ROOT_PATH', __DIR__);
 $_host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $_scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-// En local XAMPP le projet est dans /bon-occaz, en production il est à la racine
+// En local XAMPP le projet est dans /centre-occaz, en production il est à la racine
 $_isLocal = in_array($_host, ['localhost', 'localhost:8080', '127.0.0.1', '127.0.0.1:8080']);
-$_subdir  = $_isLocal ? '/bon-occaz' : '';
+$_subdir  = $_isLocal ? '/centre-occaz' : '';
 define('BASE_URL', $_scheme . '://' . $_host . $_subdir);
-define('SITE_NAME', 'La Bonne Occaz');
-define('SITE_DESCRIPTION', 'Votre spécialiste en véhicules d\'occasion de qualité');
+define('SITE_NAME', 'Centre de l\'Occaz');
+define('SITE_DESCRIPTION', 'Votre centre de véhicules d\'occasion');
 define('VIEWS_PATH', ROOT_PATH . '/views');
 define('UPLOADS_PATH', ROOT_PATH . '/public/uploads');
 define('UPLOADS_URL', BASE_URL . '/public/uploads');
@@ -33,7 +33,7 @@ define('MAX_FILE_SIZE', 5 * 1024 * 1024);
 define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'webp', 'gif']);
 
 // Contact — valeurs par défaut (écrasées par la BDD ci-dessous)
-define('CONTACT_EMAIL',   'contact@labonneoccaz.fr');
+define('CONTACT_EMAIL',   'contact@centreoccaz.fr');
 define('CONTACT_PHONE',   '04 50 XX XX XX');
 define('CONTACT_ADDRESS', '12 Rue de l\'Industrie, 74100 Annemasse');
 define('CONTACT_HOURS',   'Lun-Sam : 9h00 - 18h30');
@@ -41,6 +41,12 @@ define('WHATSAPP_NUMBER', '33450XXXXXX');
 
 // DEBUG_MODE : false automatiquement en production (pas localhost)
 define('DEBUG_MODE', $_isLocal);
+
+// OneSignal — notifications push admin (commandes, réservations)
+// Renseigner dans config/database.php : define('ONESIGNAL_APP_ID', 'votre-app-id');
+//                                       define('ONESIGNAL_REST_KEY', 'votre-rest-api-key');
+if (!defined('ONESIGNAL_APP_ID'))  define('ONESIGNAL_APP_ID',  '');
+if (!defined('ONESIGNAL_REST_KEY')) define('ONESIGNAL_REST_KEY', '');
 unset($_isLocal, $_subdir);
 
 date_default_timezone_set('Europe/Paris');
@@ -52,6 +58,7 @@ if (DEBUG_MODE) {
 
 require_once ROOT_PATH . '/config/database.php';
 require_once ROOT_PATH . '/config/mailer.php';
+require_once ROOT_PATH . '/config/onesignal.php';
 
 // ── Coordonnées dynamiques depuis site_settings ──────────────────
 // On écrase les constantes par défaut avec les valeurs enregistrées en admin

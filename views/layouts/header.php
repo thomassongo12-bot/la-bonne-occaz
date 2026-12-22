@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title ?? 'La Bonne Occaz') ?></title>
-    <meta name="description" content="<?= htmlspecialchars($metaDesc ?? 'Votre spécialiste en véhicules d\'occasion de qualité') ?>">
+    <title><?= htmlspecialchars($title ?? 'Centre de l\'Occaz') ?></title>
+    <meta name="description" content="<?= htmlspecialchars($metaDesc ?? 'Votre centre de véhicules d\'occasion') ?>">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <meta name="author" content="La Bonne Occaz">
+    <meta name="author" content="Centre de l'Occaz">
     <meta name="theme-color" content="#e63946">
     <?php
     // Canonical : reconstruit l'URL propre depuis le routeur (pas REQUEST_URI qui contient ?url=...)
@@ -16,7 +16,7 @@
     <link rel="canonical" href="<?= htmlspecialchars(BASE_URL . $_canonicalPath) ?>">
 
     <!-- Open Graph -->
-    <meta property="og:title"        content="<?= htmlspecialchars($title ?? 'La Bonne Occaz') ?>">
+    <meta property="og:title"        content="<?= htmlspecialchars($title ?? 'Centre de l\'Occaz') ?>">
     <meta property="og:description"  content="<?= htmlspecialchars($metaDesc ?? '') ?>">
     <meta property="og:type"         content="website">
     <meta property="og:image"        content="<?= BASE_URL ?>/public/images/og-image.jpg">
@@ -24,11 +24,11 @@
     <meta property="og:image:height" content="630">
     <meta property="og:url"          content="<?= htmlspecialchars(BASE_URL . $_canonicalPath) ?>">
     <meta property="og:locale"       content="fr_FR">
-    <meta property="og:site_name"    content="La Bonne Occaz">
+    <meta property="og:site_name"    content="Centre de l'Occaz">
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image">
-    <meta name="twitter:title"       content="<?= htmlspecialchars($title ?? 'La Bonne Occaz') ?>">
+    <meta name="twitter:title"       content="<?= htmlspecialchars($title ?? 'Centre de l\'Occaz') ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($metaDesc ?? '') ?>">
     <meta name="twitter:image"       content="<?= BASE_URL ?>/public/images/og-image.jpg">
     <?php
@@ -36,10 +36,10 @@
         $_siteSettings = new SiteSettings();
         $_faviconUrl   = $_siteSettings->get('favicon_url');
         $_logoUrl      = $_siteSettings->get('logo_url');
-        $_logoText     = $_siteSettings->get('logo_text', 'La Bonne Occaz');
+        $_logoText     = $_siteSettings->get('logo_text', 'Centre de l\'Occaz');
     } catch (Exception $e) {
         $_faviconUrl = $_logoUrl = '';
-        $_logoText   = 'La Bonne Occaz';
+        $_logoText   = 'Centre de l\'Occaz';
     }
     ?>
     <?php if ($_faviconUrl): ?>
@@ -51,7 +51,18 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="<?= BASE_URL ?>/public/css/style.css?v=<?= filemtime(ROOT_PATH.'/public/css/style.css') ?>" rel="stylesheet">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"La Bonne Occaz","url":"<?= BASE_URL ?>","telephone":"<?= htmlspecialchars(cfg_phone()) ?>"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Centre de l'Occaz","url":"<?= BASE_URL ?>","telephone":"<?= htmlspecialchars(cfg_phone()) ?>"}</script>
+
+    <!-- OneSignal Push Notifications -->
+    <?php if (defined('ONESIGNAL_APP_ID') && ONESIGNAL_APP_ID): ?>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({ appId: "<?= ONESIGNAL_APP_ID ?>" });
+      });
+    </script>
+    <?php endif; ?>
 </head>
 <body>
 

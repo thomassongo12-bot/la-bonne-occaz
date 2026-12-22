@@ -1,14 +1,14 @@
 /**
- * La Bonne Occaz - JS Principal
+ * Centre de l'Occaz - JS Principal
  */
 'use strict';
 
-const LBO = (() => {
+const CDO = (() => {
 
   // ================================================================
   // FAVORIS (localStorage)
   // ================================================================
-  const FAVORITES_KEY = 'lbo_favorites';
+  const FAVORITES_KEY = 'cdo_favorites';
 
   function getFavorites() {
     try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'); }

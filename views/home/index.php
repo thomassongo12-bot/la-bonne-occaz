@@ -27,7 +27,7 @@
                     <i class="fas fa-th-large me-2"></i>Découvrir nos véhicules
                     <span class="btn-arrow"><i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="mailto:contact@labonneoccazz.com" class="btn btn-hero-secondary">
+                <a href="mailto:contact@centreoccaz.fr" class="btn btn-hero-secondary">
                     <i class="fas fa-envelope me-2"></i>Nous contacter
                 </a>
             </div>
@@ -280,7 +280,7 @@
             <div class="col-lg-6">
                 <div class="why-image-wrapper">
                     <img src="<?= BASE_URL ?>/public/images/propos.png"
-                         alt="La Bonne Occaz - Notre équipe"
+                         alt="Centre de l'Occaz - Notre équipe"
                          class="why-image"
                          loading="lazy">
                     <div class="why-image-badge">
@@ -296,7 +296,7 @@
                     <span class="section-badge">Pourquoi nous choisir ?</span>
                     <h2 class="section-title">La confiance, notre priorité</h2>
                     <p class="lead-text">
-                        Chez La Bonne Occaz, chaque véhicule est soigneusement sélectionné
+                        Chez Centre de l'Occaz, chaque véhicule est soigneusement sélectionné
                         et contrôlé avant d'être proposé à la vente.
                     </p>
                     <div class="why-list">

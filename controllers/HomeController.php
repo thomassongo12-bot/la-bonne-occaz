@@ -23,8 +23,8 @@ class HomeController extends BaseController {
         $deliveryConditions    = $settings->get('delivery_conditions', '');
 
         $this->render('home/index', [
-            'title'        => 'La Bonne Occaz - Véhicules d\'occasion de qualité',
-            'metaDesc'     => 'La Bonne Occaz, spécialiste en véhicules d\'occasion multimarques. Large choix, prix transparents, service professionnel.',
+            'title'        => 'Centre de l\'Occaz - Véhicules d\'occasion de qualité',
+            'metaDesc'     => 'Centre de l\'Occaz, spécialiste en véhicules d\'occasion multimarques. Large choix, prix transparents, service professionnel.',
             'featured'     => $featured,
             'testimonials' => $testimonials,
             'brands'       => $brands,

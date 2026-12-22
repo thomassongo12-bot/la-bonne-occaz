@@ -38,7 +38,7 @@ class AdminDashboardController extends AdminBaseController {
         $moyVisiteurs   = $totalVisiteurs > 0 ? round($totalVisiteurs / 30) : 0;
 
         $this->renderAdmin('dashboard', [
-            'title'        => 'Tableau de bord - La Bonne Occaz Admin',
+            'title'        => 'Tableau de bord - Centre de l\'Occaz Admin',
             'stats'        => $stats,
             'recent'       => $recent,
             'newContacts'  => $newContacts,

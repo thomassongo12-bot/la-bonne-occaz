@@ -38,7 +38,7 @@ class VehicleController extends BaseController {
         }
 
         $this->render('vehicles/catalog', [
-            'title'        => 'Catalogue véhicules - La Bonne Occaz',
+            'title'        => 'Catalogue véhicules - Centre de l\'Occaz',
             'metaDesc'     => 'Parcourez notre catalogue de véhicules d\'occasion. Filtres avancés, prix transparents.',
             'vehicles'     => $vehicles,
             'total'        => $total,
@@ -72,7 +72,7 @@ class VehicleController extends BaseController {
 
         $equipment = !empty($vehicle['equipment']) ? json_decode($vehicle['equipment'], true) : [];
 
-        $title   = ($vehicle['brand_name'] ?? '') . ' ' . $vehicle['model'] . ' ' . ($vehicle['version'] ?? '') . ' - La Bonne Occaz';
+        $title   = ($vehicle['brand_name'] ?? '') . ' ' . $vehicle['model'] . ' ' . ($vehicle['version'] ?? '') . ' - Centre de l\'Occaz';
         $metaDesc = !empty($vehicle['meta_description'])
             ? $vehicle['meta_description']
             : substr(strip_tags($vehicle['description'] ?? ''), 0, 160);
