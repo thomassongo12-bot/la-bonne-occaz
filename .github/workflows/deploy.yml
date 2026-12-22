@@ -3,6 +3,7 @@ name: 🚀 Deploy to o2switch
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -11,14 +12,20 @@ jobs:
 
     steps:
       - name: 📥 Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 🔑 Setup SSH key
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 22 -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+          echo "known_hosts lines: $(wc -l < ~/.ssh/known_hosts)"
+
+      - name: 🔍 Test SSH connection
+        run: |
+          echo "Host: ${{ secrets.SSH_HOST }} — User: ${{ secrets.SSH_USER }} — Path: ${{ secrets.DEPLOY_PATH }}"
+          ssh -i ~/.ssh/id_ed25519 -o ConnectTimeout=15 -o BatchMode=yes ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo SSH_OK; ls -d ${{ secrets.DEPLOY_PATH }} || mkdir -p ${{ secrets.DEPLOY_PATH }}"
 
       - name: 🚀 Deploy via rsync
         run: |
@@ -31,8 +38,6 @@ jobs:
             --exclude='test_db.php' \
             --exclude='index.prod.php' \
             --exclude='*.md' \
-            --exclude='node_modules/' \
+            --exclude='database/' \
+            -e "ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes" \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
-
-      - name: ✅ Deployment complete
-        run: echo "Déploiement terminé avec succès sur o2switch"
