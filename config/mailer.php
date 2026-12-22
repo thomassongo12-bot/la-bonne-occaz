@@ -202,9 +202,9 @@ class Mailer {
   .foot{background:#1d1d1b;padding:16px 32px;color:rgba(255,255,255,.5);font-size:.78rem;text-align:center}
 </style></head><body>
 <div class="wrap">
-  <div class="head"><h1>Centre de l'Occaz</h1><p>' . htmlspecialchars($title) . '</p></div>
+  <div class="head"><h1>Centre de l&#39;Occaz</h1><p>' . htmlspecialchars($title) . '</p></div>
   <div class="body">' . $content . '</div>
-  <div class="foot">Centre de l'Occaz &mdash; ' . htmlspecialchars(cfg_address()) . '<br>' . htmlspecialchars(cfg_phone()) . ' &mdash; ' . htmlspecialchars(cfg_email()) . '</div>
+  <div class="foot">Centre de l&#39;Occaz &mdash; ' . htmlspecialchars(cfg_address()) . '<br>' . htmlspecialchars(cfg_phone()) . ' &mdash; ' . htmlspecialchars(cfg_email()) . '</div>
 </div></body></html>';
     }
 

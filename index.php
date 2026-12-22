@@ -43,9 +43,7 @@ define('WHATSAPP_NUMBER', '33450XXXXXX');
 define('DEBUG_MODE', $_isLocal);
 
 // OneSignal — notifications push admin (commandes, réservations)
-// Renseigner dans config/database.php : define('ONESIGNAL_APP_ID', 'votre-app-id');
-//                                       define('ONESIGNAL_REST_KEY', 'votre-rest-api-key');
-if (!defined('ONESIGNAL_APP_ID'))  define('ONESIGNAL_APP_ID',  '');
+if (!defined('ONESIGNAL_APP_ID'))   define('ONESIGNAL_APP_ID',  '');
 if (!defined('ONESIGNAL_REST_KEY')) define('ONESIGNAL_REST_KEY', '');
 unset($_isLocal, $_subdir);
 
