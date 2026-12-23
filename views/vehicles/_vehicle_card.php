@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Carte véhicule réutilisable
  * @var array $v - données du véhicule

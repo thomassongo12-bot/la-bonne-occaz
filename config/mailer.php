@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Centre de l'Occaz — Mailer SMTP
  *

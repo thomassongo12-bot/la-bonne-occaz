@@ -1,4 +1,4 @@
-﻿<!-- Toolbar -->
+<!-- Toolbar -->
 <div class="admin-toolbar mb-4">
     <form class="d-flex gap-2" method="GET" action="<?= BASE_URL ?>/admin/vehicules">
         <input type="text" name="search" class="form-control" placeholder="Rechercher un véhicule..."

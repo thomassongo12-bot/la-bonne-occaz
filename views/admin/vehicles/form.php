@@ -1,4 +1,4 @@
-﻿<?php $isEdit = !empty($vehicle); ?>
+<?php $isEdit = !empty($vehicle); ?>
 
 <form action="<?= BASE_URL ?>/admin/vehicules/<?= $isEdit ? 'update/'.$vehicle['id'] : 'create' ?>"
       method="POST" enctype="multipart/form-data" id="vehicleForm" novalidate>

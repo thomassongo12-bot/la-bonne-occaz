@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // Image principale
 $mainImage = null;
 foreach ($images as $img) { if ($img['is_main']) { $mainImage = $img; break; } }

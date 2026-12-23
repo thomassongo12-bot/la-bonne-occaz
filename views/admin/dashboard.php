@@ -1,4 +1,4 @@
-﻿<!-- Stats cards -->
+<!-- Stats cards -->
 <div class="row g-4 mb-4">
     <div class="col-xl-3 col-md-6">
         <div class="stat-card stat-card--primary">
