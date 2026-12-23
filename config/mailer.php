@@ -138,7 +138,7 @@ class Mailer {
 
         $msgId   = '<' . uniqid('cdo', true) . '@' . $domain . '>';
         $headers = [
-            "From: Centre de l&#39;Occaz <{$from}>",
+            "From: Centre de l'Occaz <{$from}>",
             "To: {$to}",
             "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=",
             "Date: " . date('r'),
