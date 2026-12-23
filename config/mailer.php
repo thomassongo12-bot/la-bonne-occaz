@@ -29,6 +29,12 @@ class Mailer {
         return cfg_email();
     }
 
+    // Login SMTP Brevo = email du compte Brevo (pas forcément l'expéditeur)
+    private static function getSmtpLogin(): string {
+        if (defined('BREVO_LOGIN') && BREVO_LOGIN) return BREVO_LOGIN;
+        return self::getSenderEmail(); // fallback
+    }
+
     // ── Envoi SMTP ──────────────────────────────────────────────────
 
     public static function send(string $to, string $subject, string $html, string $replyTo = ''): bool {
@@ -110,12 +116,12 @@ class Mailer {
         $write("EHLO {$domain}");
         $expect('250');
 
-        // Auth LOGIN — login = email du compte Brevo, password = clé SMTP
+        // Auth LOGIN — login = email du COMPTE Brevo, password = clé SMTP
         $write("AUTH LOGIN");
         $expect('334');
-        $write(base64_encode($from));   // login : adresse email expéditeur Brevo
+        $write(base64_encode(self::getSmtpLogin())); // email compte Brevo
         $expect('334');
-        $write(base64_encode($key));    // password : clé SMTP Brevo
+        $write(base64_encode($key));                 // clé SMTP Brevo
         $expect('235');
 
         // Envoi
