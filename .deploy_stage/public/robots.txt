@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /public/uploads/
+Disallow: /favoris/api
+Sitemap: http://localhost/centre-occaz/public/sitemap.php

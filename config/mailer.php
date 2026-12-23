@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Centre de l'Occaz — Mailer SMTP
  *
@@ -7,7 +7,7 @@
  *
  * Configuration dans config/database.php (sur le serveur uniquement) :
  *   define('BREVO_SMTP_KEY', 'xsmtpsib-...');   ← clé SMTP Brevo
- *   define('BREVO_SENDER_EMAIL', 'contact@centredeloccaz.fr'); ← expéditeur vérifié
+ *   define('BREVO_SENDER_EMAIL', 'contact@centredeloccaz.com'); ← expéditeur vérifié
  *
  * Serveur SMTP Brevo : smtp-relay.brevo.com:587 (STARTTLS)
  */
@@ -94,7 +94,7 @@ class Mailer {
             return $resp;
         };
 
-        $domain = parse_url(BASE_URL, PHP_URL_HOST) ?: 'centredeloccaz.fr';
+        $domain = parse_url(BASE_URL, PHP_URL_HOST) ?: 'centredeloccaz.com';
 
         // Handshake initial
         $read(); // Bannière
