@@ -279,7 +279,7 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <div class="why-image-wrapper">
-                    <img src="<?= BASE_URL ?>/public/images/propos.png"
+                    <img src="<?= BASE_URL ?>/public/images/propos.jpg"
                          alt="Centre de l'Occaz - Notre équipe"
                          class="why-image"
                          loading="lazy">
